@@ -1,0 +1,7 @@
+[run]
+data_file = /tmp/.coverage
+
+[report]
+omit =
+    */tests/*
+    */__pycache__/*
