@@ -17,11 +17,11 @@ jobs:
 
     services:
       postgres:
-        image: postgres:15
+        image: postgres:17
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: test_calculator_db
+          POSTGRES_DB: fastapi_db
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
@@ -43,6 +43,9 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Install Playwright browsers
+        run: playwright install chromium --with-deps
+
       - name: Run unit tests
         run: >
           pytest tests/unit -v
@@ -52,7 +55,9 @@ jobs:
           --cov-report=term-missing
           --cov-fail-under=100
         env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_calculator_db
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/fastapi_db
+          JWT_SECRET_KEY: "super-secret-key-for-jwt-min-32-chars"
+          JWT_REFRESH_SECRET_KEY: "super-refresh-secret-key-min-32-chars"
 
       - name: Run integration tests
         run: >
@@ -63,7 +68,9 @@ jobs:
           --cov-report=term-missing
           --cov-fail-under=100
         env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_calculator_db
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/fastapi_db
+          JWT_SECRET_KEY: "super-secret-key-for-jwt-min-32-chars"
+          JWT_REFRESH_SECRET_KEY: "super-refresh-secret-key-min-32-chars"
 
       - name: Run e2e tests
         run: >
@@ -74,7 +81,9 @@ jobs:
           --cov-report=term-missing
           --cov-fail-under=100
         env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_calculator_db
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/fastapi_db
+          JWT_SECRET_KEY: "super-secret-key-for-jwt-min-32-chars"
+          JWT_REFRESH_SECRET_KEY: "super-refresh-secret-key-min-32-chars"
 
       - name: Upload coverage report
         uses: codecov/codecov-action@v4
@@ -123,7 +132,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ secrets.DOCKERHUB_USERNAME }}/is-601-module-12-user-and-calculation-routes
+          images: ${{ secrets.DOCKERHUB_USERNAME }}/is-601-module-13-jwt-login-registration
           tags: |
             type=raw,value=latest
             type=sha,prefix=sha-
