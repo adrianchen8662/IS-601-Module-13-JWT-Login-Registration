@@ -1,11 +1,6 @@
-This repository uses [https://github.com/kaw393939/module12_is601](https://github.com/kaw393939/module12_is601) as its starting point. 
+This repository uses [https://github.com/kaw393939/module13_is601](https://github.com/kaw393939/module13_is601) as its starting point. 
 
-The Dockerhub repository is located at [https://hub.docker.com/repository/docker/adrianchen8662/is-601-module-12-user-and-calculation-routes](https://hub.docker.com/repository/docker/adrianchen8662/is-601-module-12-user-and-calculation-routes)
-
-Screenshots:
-![Successful Github Actions Run](screenshots/successful_github_action.png)
-![Successful Run in Browser](screenshots/run_in_browser.png)
-![Successful Registeration](screenshots/successful_register.png)
+The Dockerhub repository is located at [https://hub.docker.com/repository/docker/adrianchen8662/is-601-module-13-jwt-login-registration](https://hub.docker.com/repository/docker/adrianchen8662/is-601-module-13-jwt-login-registration)
 
 To run:  
 docker compose up -d  
@@ -13,6 +8,14 @@ docker compose up -d
 To run tests:
 pytest tests/unit -v  
 pytest tests/integration -v  
+pytest tests/e2e -v  
+
+Screenshots:
+![end_to_end_test](screenshots/end_to_end_test.png)
+![login](screenshots/login.png)
+![register](screenshots/register.png)
+![successful_github_actions_run](screenshots/successful_github_actions_run.png)
+
 
 # 📦 Project Setup
 
